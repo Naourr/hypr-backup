@@ -56,6 +56,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("sh -c 'awww-daemon & sleep 1 && swww img /home/nein/Pictures/wallpapers/1193347.jpg'")
   hl.exec_cmd("sh -c 'wl-paste --type text --watch cliphist store'")
   hl.exec_cmd("sh -c 'wl-paste --type image --watch cliphist store'")
+  hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &")
 end)
 
 -------------------------------
@@ -93,8 +94,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in  = 10,
-        gaps_out = 15,
+        gaps_in  = 7,
+        gaps_out = 12,
         border_size = 0,
 
         col = {
@@ -117,7 +118,7 @@ hl.config({
             enabled      = true,
             range        = 4,
             render_power = 3,
-            color        = 0xee1a1a1a,
+            color        = 000000,
         },
 
         blur = {
