@@ -133,6 +133,10 @@ echo -e "${NONE}"
 
 echo "Are you using systemd-boot or grub?"
 boot=$(gum choose systemd-boot grub)
+os_probe=false
+if [[ "$boot" == "grub" ]] && gum confirm "Detect other operating systems (dual boot)?"; then
+    os_probe=true
+fi
 
 # make yay faster - do not use compression
 sudo sed -i "s/PKGEXT=.*/PKGEXT='.pkg.tar'/g" /etc/makepkg.conf
@@ -147,14 +151,14 @@ figlet "CorePackages"
 echo -e "${NONE}"
 
 # packages
-_retry sudo pacman -S --needed --noconfirm hyprland rofi-wayland dunst hyprlock xdg-desktop-portal-hyprland sddm \
+_retry sudo pacman -S --needed --noconfirm hyprland rofi dunst hyprlock xdg-desktop-portal-hyprland sddm \
                 vim zsh starship qt5-wayland qt6-wayland cliphist \
                 thunar gvfs thunar-volman tumbler thunar-archive-plugin ark \
                 network-manager-applet brightnessctl gnome-keyring libsecret bluez bluez-utils \
                 slurp grim xclip wl-clipboard swappy polkit-gnome playerctl pacman-contrib pavucontrol \
                 woff2-font-awesome otf-font-awesome ttf-fira-sans ttf-nerd-fonts-symbols \
-                ttf-firacode-nerd ttf-jetbrains-mono-nerd qt5-quickcontrols2 qt5-svg gnome-themes-extra nwg-look
-_retry yay -S --needed --noconfirm waybar-git wlogout hyprland-qtutils qogir-gtk-theme qogir-icon-theme gtk-engine-murrine qt5-graphicaleffects
+                ttf-firacode-nerd ttf-jetbrains-mono-nerd qt5-quickcontrols2 qt5-svg gnome-themes-extra breeze-icons breeze-cursors nwg-look
+_retry yay -S --needed --noconfirm waybar-git wlogout qogir-gtk-theme gtk-engine-murrine qt5-graphicaleffects
 
 # -----------------------------------------------------
 # apps
@@ -164,11 +168,12 @@ _retry yay -S --needed --noconfirm waybar-git wlogout hyprland-qtutils qogir-gtk
 echo -e "${GREEN}"
 figlet "GUI Apps"
 echo -e "${NONE}"
-_retry sudo pacman -S --needed --noconfirm okular feh gwenview haruna firefox konsole kate code
+_retry sudo pacman -S --needed --noconfirm okular feh gwenview haruna firefox konsole kate code obs-studio
 # Code - OSS extensions
-code --install-extension "$SCRIPT_DIR/extensions/CoderCoder.codercoder-dark-theme-1.2.6.vsix"
+code --install-extension "$SCRIPT_DIR/extensions/CoderCoder.codercoder-dark-theme-1.2.6.vsix" || echo ":: WARNING: VS Code extension failed, continuing"
 _retry yay -S --needed --noconfirm pamac-all awww
-_retry yay -S --needed --noconfirm gswww-git
+_retry yay -S --needed --noconfirm gswww-git || echo ":: WARNING: gswww-git failed, continuing"
+_retry yay -S --needed --noconfirm github-desktop-bin || echo ":: WARNING: github-desktop-bin failed, continuing"
 sudo ln -sf /usr/bin/awww /usr/bin/swww
 
 # set default apps
@@ -185,8 +190,8 @@ echo -e "${GREEN}"
 figlet "TerminalUtils"
 echo -e "${NONE}"
 _retry sudo pacman -S --needed --noconfirm tmux fastfetch htop fzf zoxide pkgfile
-_retry yay -S --needed --noconfirm peaclock
-_retry sudo pkgfile -u
+_retry yay -S --needed --noconfirm peaclock || echo ":: WARNING: peaclock failed, continuing"
+_retry sudo pkgfile -u || echo ":: WARNING: pkgfile update failed, continuing"
 
 # -----------------------------------------------------
 # configs and themes
@@ -234,7 +239,7 @@ _retry clone_rofi
 
 # Remove xterm
 if pacman -Qq xterm &>/dev/null; then
-    sudo pacman -R --noconfirm xterm
+    sudo pacman -R --noconfirm xterm || true
 fi
 
 # sddm
@@ -309,6 +314,11 @@ elif [[ "$boot" == "grub" ]]; then
     grep -q '^GRUB_THEME=' /etc/default/grub || echo 'GRUB_THEME="/boot/grub/themes/CyberRe/theme.txt"' | sudo tee -a /etc/default/grub
     sudo sed -i 's|^#\?GRUB_GFXMODE=.*|GRUB_GFXMODE=3000x2000,auto|' /etc/default/grub
     sudo grub-mkconfig -o /boot/grub/grub.cfg
+    if [[ "$os_probe" == true ]]; then
+        sudo pacman -S --needed --noconfirm os-prober
+        sudo sed -i 's/^#\?GRUB_DISABLE_OS_PROBER=.*/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub
+        grep -q '^GRUB_DISABLE_OS_PROBER=' /etc/default/grub || echo 'GRUB_DISABLE_OS_PROBER=false' | sudo tee -a /etc/default/grub
+    fi
 else
     echo ":: Invalid bootloader selection."
     exit 1
