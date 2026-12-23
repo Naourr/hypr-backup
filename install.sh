@@ -185,6 +185,7 @@ echo -e "${GREEN}"
 figlet "TerminalUtils"
 echo -e "${NONE}"
 _retry sudo pacman -S --needed --noconfirm tmux fastfetch htop fzf zoxide pkgfile
+_retry yay -S --needed --noconfirm peaclock
 _retry sudo pkgfile -u
 
 # -----------------------------------------------------
@@ -204,6 +205,8 @@ cp -rf ./config/dunst ./config/gtk-3.0 ./config/gtk-4.0 ./config/hypr \
     "./config/GitHub Desktop" \
     ~/.config
 cp -f ./config/katerc ~/.config/
+mkdir -p ~/.peaclock
+cp -f ./config/peaclock/config ~/.peaclock/config
 sudo sed -i "s/Inherits=.*/Inherits=Qogir-Dark/g" /usr/share/icons/default/index.theme
 cp -f ./config/konsolerc ~/.config/
 cp -f ./config/kdeglobals ~/.config/
