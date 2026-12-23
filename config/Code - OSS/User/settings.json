@@ -1,5 +1,5 @@
 {
     "workbench.secondarySideBar.defaultVisibility": "hidden",
-    "explorer.confirmDelete": false
+    "explorer.confirmDelete": false,
     "workbench.colorTheme": "Coder Coder Dark"
 }

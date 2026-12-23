@@ -109,7 +109,7 @@ elif [ $? -eq 130 ]; then
 else
     echo
     echo ":: Installation canceled."
-    exit;
+    exit 1;
 fi
 
 
@@ -150,7 +150,7 @@ echo -e "${NONE}"
 _retry sudo pacman -S --needed --noconfirm hyprland rofi-wayland dunst hyprlock xdg-desktop-portal-hyprland sddm \
                 vim zsh starship qt5-wayland qt6-wayland cliphist \
                 thunar gvfs thunar-volman tumbler thunar-archive-plugin ark \
-                network-manager-applet brightnessctl gnome-keyring libsecret \
+                network-manager-applet brightnessctl gnome-keyring libsecret bluez bluez-utils \
                 slurp grim xclip wl-clipboard swappy polkit-gnome playerctl pacman-contrib pavucontrol \
                 woff2-font-awesome otf-font-awesome ttf-fira-sans ttf-nerd-fonts-symbols \
                 ttf-firacode-nerd ttf-jetbrains-mono-nerd qt5-quickcontrols2 qt5-svg gnome-themes-extra nwg-look
