@@ -22,6 +22,7 @@
 @define-color textcolor1 #000000;
 @define-color textcolor2 #000000;
 @define-color textcolor3 #FFFFFF;
+@define-color textcolor #FFFFFF;
 @define-color iconcolor #FFFFFF;
 
 @define-color color-pink #FD9EA0;
@@ -35,8 +36,7 @@
  * ----------------------------------------------------- */
 
 * {
-  font-family: "Fira Sans semibold", FontAwesome, Roboto, Helvetica, Arial,
-    sans-serif;
+  font-family: "Fira Sans", "JetBrainsMono Nerd Font", FontAwesome, sans-serif;
   border: none;
   border-radius: 0px;
 }
