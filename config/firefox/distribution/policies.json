@@ -1,0 +1,10 @@
+{
+    "policies": {
+        "ExtensionSettings": {
+            "{6d8a5ff3-9fa7-41fa-af45-0b08c6160230}": {
+                "installation_mode": "normal_installed",
+                "install_url": "https://addons.mozilla.org/firefox/downloads/latest/%7B6d8a5ff3-9fa7-41fa-af45-0b08c6160230%7D/latest.xpi"
+            }
+        }
+    }
+}

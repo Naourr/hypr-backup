@@ -1,0 +1,19 @@
+add_newline = false
+
+# for some reason, blue = pink, black = white, green = purple...
+
+format = '[](bg:blue fg:blue)[『](bg:blue fg:bold white)$hostname[-](bg:blue fg:bold white)$username[』](bg:blue fg:bold white)[](bg:none fg:blue) $directory $character'
+
+[hostname]
+ssh_only = false
+format = "[$hostname](bg:blue fg:bold white)"
+
+[username]
+show_always = true
+format = "[$user](bg:blue fg:bold white)"
+
+[character]
+success_symbol = "[▶](bold green)"
+
+[package]
+disabled = true

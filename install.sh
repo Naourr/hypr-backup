@@ -150,9 +150,9 @@ echo -e "${NONE}"
 _retry sudo pacman -S --needed --noconfirm hyprland rofi-wayland dunst hyprlock xdg-desktop-portal-hyprland sddm \
                 vim zsh starship qt5-wayland qt6-wayland cliphist \
                 thunar gvfs thunar-volman tumbler thunar-archive-plugin ark \
-                network-manager-applet brightnessctl \
+                network-manager-applet brightnessctl gnome-keyring libsecret \
                 slurp grim xclip wl-clipboard swappy polkit-gnome playerctl pacman-contrib pavucontrol \
-                woff2-font-awesome otf-font-awesome ttf-fira-sans noto-fonts-emoji ttf-nerd-fonts-symbols \
+                woff2-font-awesome otf-font-awesome ttf-fira-sans ttf-nerd-fonts-symbols \
                 ttf-firacode-nerd ttf-jetbrains-mono-nerd qt5-quickcontrols2 qt5-svg gnome-themes-extra nwg-look
 _retry yay -S --needed --noconfirm waybar-git wlogout hyprland-qtutils qogir-gtk-theme qogir-icon-theme gtk-engine-murrine qt5-graphicaleffects
 
@@ -165,6 +165,8 @@ echo -e "${GREEN}"
 figlet "GUI Apps"
 echo -e "${NONE}"
 _retry sudo pacman -S --needed --noconfirm okular feh gwenview haruna firefox konsole kate code
+# Code - OSS extensions
+code --install-extension "$SCRIPT_DIR/extensions/CoderCoder.codercoder-dark-theme-1.2.6.vsix"
 _retry yay -S --needed --noconfirm pamac-all awww
 _retry yay -S --needed --noconfirm gswww-git
 sudo ln -sf /usr/bin/awww /usr/bin/swww
@@ -172,6 +174,9 @@ sudo ln -sf /usr/bin/awww /usr/bin/swww
 # set default apps
 unset BROWSER
 xdg-settings set default-web-browser firefox.desktop
+sudo mkdir -p /usr/lib/firefox/distribution
+sudo cp -f "$SCRIPT_DIR/config/firefox/distribution/policies.json" \
+    /usr/lib/firefox/distribution/policies.json
 xdg-mime default org.kde.kate.desktop text/plain text/x-shellscript text/x-csrc
 xdg-mime default org.kde.gwenview.desktop image/png image/jpeg
 
@@ -191,12 +196,14 @@ echo -e "${GREEN}"
 figlet "Dotfiles"
 echo -e "${NONE}"
 
-
 cp -rf ./config/.gtkrc-2.0 ./config/.Xresources ./config/.bashrc ./config/.zshrc ~/
 cp -rf ./config/dunst ./config/gtk-3.0 ./config/gtk-4.0 ./config/hypr \
     ./config/scripts ./config/Thunar ./config/waybar ./config/fontconfig \
     ./config/wlogout ./config/fastfetch ./config/starship.toml \
+    "./config/Code - OSS" \
+    "./config/GitHub Desktop" \
     ~/.config
+cp -f ./config/katerc ~/.config/
 sudo sed -i "s/Inherits=.*/Inherits=Qogir-Dark/g" /usr/share/icons/default/index.theme
 cp -f ./config/konsolerc ~/.config/
 cp -f ./config/kdeglobals ~/.config/
@@ -221,6 +228,11 @@ _retry clone_rofi
     chmod +x setup.sh
     ./setup.sh
 )
+
+# Remove xterm
+if pacman -Qq xterm &>/dev/null; then
+    sudo pacman -R --noconfirm xterm
+fi
 
 # sddm
 echo -e "${GREEN}"
