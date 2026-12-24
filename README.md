@@ -3,6 +3,10 @@
 My personal Hyprland desktop (Waybar, Rofi, Konsole, Thunar, custom GRUB and login screen) as a one-shot install script for a **fresh EndeavourOS** install.
 Based on [while1618/hyprland-install-script](https://github.com/while1618/hyprland-install-script).
 
+<img width="3000" height="2000" alt="1" src="https://github.com/user-attachments/assets/cf12f4e3-0a57-4391-9dff-4daa1601dfdb" />
+<img width="3000" height="2000" alt="3" src="https://github.com/user-attachments/assets/11890e3c-3a9f-4882-a4fa-61aeec76a675" />
+<img width="3000" height="2000" alt="2" src="https://github.com/user-attachments/assets/15da0ec1-2252-47f6-864f-1431df585a29" />
+
 > [!WARNING]
 > **Run this on a blank slate only.** The script overwrites things without asking:
 > `~/.zshrc`, `~/.bashrc`, most of `~/.config`, `/etc/default/grub`, the login screen (SDDM) config,
