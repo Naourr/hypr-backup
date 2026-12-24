@@ -50,7 +50,7 @@ because it will overwrite your changes.
 | `SUPER + F` | Fullscreen |
 | `SUPER + C` | VS Code |
 
-Also: `esc` close Rofi window, `SUPER + O` OBS, `SUPER + 1-0` switch workspace, `SUPER + SHIFT + 1-0` move window to workspace.
+Also: `esc` close overlaying window, `SUPER + O` OBS, `SUPER + 1-0` switch workspace, `SUPER + SHIFT + 1-0` move window to workspace.
 
 ## How to...
 
