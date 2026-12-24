@@ -28,7 +28,7 @@
       "default": ""
     },
     "persistent-workspaces": {
-      "*": 4
+      "*": 7
     }
   },
 
@@ -85,6 +85,12 @@
     // "format-good": "", // An empty format will hide the module
     // "format-full": "",
     "format-icons": [" ", " ", " ", " ", " "]
+  },
+
+  "custom/cava": {
+    "exec": "~/.config/scripts/cava.sh",
+    "format": "{}",
+    "tooltip": false
   },
 
   //Custom brightness

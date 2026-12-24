@@ -151,7 +151,7 @@ figlet "CorePackages"
 echo -e "${NONE}"
 
 # packages
-_retry sudo pacman -S --needed --noconfirm hyprland rofi dunst hyprlock xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm \
+_retry sudo pacman -S --needed --noconfirm hyprland rofi dunst libnotify hyprlock xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm \
                 vim zsh starship qt5-wayland qt6-wayland cliphist \
                 thunar gvfs thunar-volman tumbler thunar-archive-plugin ark \
                 network-manager-applet brightnessctl gnome-keyring libsecret bluez bluez-utils \
@@ -189,7 +189,7 @@ xdg-mime default org.kde.gwenview.desktop image/png image/jpeg
 echo -e "${GREEN}"
 figlet "TerminalUtils"
 echo -e "${NONE}"
-_retry sudo pacman -S --needed --noconfirm tmux fastfetch yazi htop fzf zoxide pkgfile
+_retry sudo pacman -S --needed --noconfirm tmux fastfetch cava yazi htop fzf zoxide pkgfile
 _retry yay -S --needed --noconfirm peaclock || echo ":: WARNING: peaclock failed, continuing"
 _retry sudo pkgfile -u || echo ":: WARNING: pkgfile update failed, continuing"
 

@@ -35,6 +35,7 @@
 
     // Modules Right
     "modules-right": [
+        "custom/cava",
         "custom/updates",
         "custom/brightness",
         // "hyprland/language",
