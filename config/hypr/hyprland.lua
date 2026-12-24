@@ -51,13 +51,15 @@ local menu = "rofi -show drun -replace -theme ~/.config/rofi/launchers/type-1/st
 --
 hl.on("hyprland.start", function ()
     hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sh -c 'sleep 1 && (awww restore || awww img $HOME/Pictures/wallpapers/1155716.jpg)'")
+    hl.exec_cmd("sh -c 'sleep 1 && (awww restore || awww img $HOME/Pictures/wallpapers/1155716.png)'")
     hl.exec_cmd("waybar")
     hl.exec_cmd("~/.config/scripts/splash.sh")
     hl.exec_cmd("nm-applet")
+--     hl.exec_cmd("blueman-applet")
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &")
     hl.exec_cmd("sh -c 'wl-paste --type text --watch cliphist store'")
     hl.exec_cmd("sh -c 'wl-paste --type image --watch cliphist store'")
+    hl.exec_cmd("~/.config/hypr/scripts/gtk.sh")
 end)
 
 -------------------------------

@@ -151,11 +151,11 @@ figlet "CorePackages"
 echo -e "${NONE}"
 
 # packages
-_retry sudo pacman -S --needed --noconfirm hyprland rofi dunst hyprlock xdg-desktop-portal-hyprland sddm \
+_retry sudo pacman -S --needed --noconfirm hyprland rofi dunst hyprlock xdg-desktop-portal-hyprland xdg-desktop-portal-gtk sddm \
                 vim zsh starship qt5-wayland qt6-wayland cliphist \
                 thunar gvfs thunar-volman tumbler thunar-archive-plugin ark \
                 network-manager-applet brightnessctl gnome-keyring libsecret bluez bluez-utils \
-                slurp grim xclip wl-clipboard swappy polkit-gnome playerctl pacman-contrib pavucontrol \
+                slurp grim xclip wl-clipboard swappy polkit-gnome playerctl pacman-contrib pavucontrol blueman \
                 woff2-font-awesome otf-font-awesome ttf-fira-sans ttf-nerd-fonts-symbols \
                 ttf-firacode-nerd ttf-jetbrains-mono-nerd qt5-quickcontrols2 qt5-svg gnome-themes-extra breeze-icons breeze-cursors nwg-look
 _retry yay -S --needed --noconfirm waybar-git wlogout qogir-gtk-theme gtk-engine-murrine qt5-graphicaleffects
@@ -189,7 +189,7 @@ xdg-mime default org.kde.gwenview.desktop image/png image/jpeg
 echo -e "${GREEN}"
 figlet "TerminalUtils"
 echo -e "${NONE}"
-_retry sudo pacman -S --needed --noconfirm tmux fastfetch htop fzf zoxide pkgfile
+_retry sudo pacman -S --needed --noconfirm tmux fastfetch yazi htop fzf zoxide pkgfile
 _retry yay -S --needed --noconfirm peaclock || echo ":: WARNING: peaclock failed, continuing"
 _retry sudo pkgfile -u || echo ":: WARNING: pkgfile update failed, continuing"
 
